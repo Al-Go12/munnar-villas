@@ -72,7 +72,7 @@ export default function SightseeingSection() {
           </div>
         </Reveal>
 
-        {/* Redesigned Luxury Destination Cards Grid */}
+        {/* Photography-Dominant Luxury Destination Cards Grid (~70% Image / ~30% Text) */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {filteredDestinations.map((place, index) => {
             const isNearby = place.tripType === "Nearby Attraction";
@@ -80,83 +80,67 @@ export default function SightseeingSection() {
 
             return (
               <Reveal key={place.id} delay={(index % 4) * 90} className="h-full">
-                <article className="luxury-card group h-full rounded-[20px] bg-white border border-[#344B39]/12 overflow-hidden shadow-[0_10px_30px_rgba(40,43,38,0.05)] flex flex-col justify-between">
-                  <div>
-                    {/* Luxury Image Header with Floating Badges */}
-                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#D9E1D3]">
-                      <Image
-                        src={place.image.src}
-                        alt={place.image.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#282B26]/85 via-[#282B26]/20 to-transparent" />
+                <article className="luxury-card group h-full rounded-[20px] bg-white border border-[#344B39]/12 overflow-hidden shadow-[0_12px_32px_rgba(40,43,38,0.06)] flex flex-col">
+                  {/* Tall Photography Showcase (~70% of Card Height) */}
+                  <div className="relative h-72 sm:h-80 lg:h-[310px] w-full shrink-0 overflow-hidden bg-[#D9E1D3]">
+                    <Image
+                      src={place.image.src}
+                      alt={place.image.alt}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#282B26]/85 via-[#282B26]/10 to-transparent" />
 
-                      {/* Top Row: Trip Type Badge & Number Badge */}
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                        <span
-                          className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wide shadow-xs backdrop-blur-md ${
-                            isNearby
-                              ? "bg-[#344B39]/90 text-white border border-white/20"
-                              : "bg-white/90 text-[#344B39]"
-                          }`}
-                        >
-                          {place.tripType}
-                        </span>
-                        <span className="h-7 w-7 rounded-full bg-black/40 backdrop-blur-md text-[#F5F2E9] border border-white/20 text-[11px] font-bold flex items-center justify-center">
-                          {displayIndex}
-                        </span>
-                      </div>
-
-                      {/* Bottom Image Overlay: Destination Title & Verified Distance */}
-                      <div className="absolute bottom-3 left-4 right-4 text-white">
-                        <h3 className="text-xl font-extrabold tracking-tight text-white group-hover:text-[#F5F2E9] transition-colors">
-                          {place.name}
-                        </h3>
-                        <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[#F5F2E9]/90 font-medium">
-                          <MapPinIcon
-                            size={13}
-                            className="text-[#C8A982] shrink-0"
-                          />
-                          <span className="line-clamp-1">
-                            {place.verifiedDistanceNote}
-                          </span>
-                        </div>
-                      </div>
+                    {/* Top Row: Trip Type Badge & Number Badge */}
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                      <span
+                        className={`px-3 py-1 rounded-full text-[11px] font-bold tracking-wide shadow-xs backdrop-blur-md ${
+                          isNearby
+                            ? "bg-[#344B39]/90 text-white border border-white/20"
+                            : "bg-white/90 text-[#344B39]"
+                        }`}
+                      >
+                        {place.tripType}
+                      </span>
+                      <span className="h-7 w-7 rounded-full bg-black/45 backdrop-blur-md text-[#F5F2E9] border border-white/20 text-[11px] font-bold flex items-center justify-center">
+                        {displayIndex}
+                      </span>
                     </div>
 
-                    {/* Card Content Body */}
-                    <div className="p-5 sm:p-6 space-y-4">
-                      <p className="text-xs sm:text-sm text-[#282B26]/80 leading-relaxed">
-                        {place.description}
-                      </p>
-
-                      {/* Highlight Chips */}
-                      <div className="pt-1 flex flex-wrap gap-1.5">
-                        {place.highlights.map((h) => (
-                          <span
-                            key={h}
-                            className="px-2.5 py-1 rounded-full bg-[#F5F2E9] text-[#344B39] text-[11px] font-semibold border border-[#344B39]/10"
-                          >
-                            {h}
-                          </span>
-                        ))}
+                    {/* Bottom Image Overlay: Destination Name & Verified Distance */}
+                    <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                      <h3 className="text-xl font-extrabold tracking-tight text-white drop-shadow-xs">
+                        {place.name}
+                      </h3>
+                      <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[#F5F2E9]/95 font-medium">
+                        <MapPinIcon
+                          size={13}
+                          className="text-[#C8A982] shrink-0"
+                        />
+                        <span className="line-clamp-1">
+                          {place.verifiedDistanceNote}
+                        </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Sleek Interactive Footer Link */}
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1">
+                  {/* Compact Bottom Text & Action Bar (~30% of Card Height) */}
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3 bg-white">
+                    <p className="text-xs text-[#282B26]/80 leading-relaxed line-clamp-2">
+                      {place.description}
+                    </p>
+
                     <a
                       href={place.mapsQueryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/btn w-full py-3 px-4 rounded-[12px] bg-[#F5F2E9] hover:bg-[#344B39] text-[#344B39] hover:text-white text-xs font-bold tracking-wide transition-all duration-300 flex items-center justify-between border border-[#344B39]/10"
+                      className="group/btn w-full py-2.5 px-3.5 rounded-[11px] bg-[#F5F2E9] hover:bg-[#344B39] text-[#344B39] hover:text-white text-xs font-bold tracking-wide transition-all duration-300 flex items-center justify-between border border-[#344B39]/10"
                     >
                       <span>Explore Location</span>
-                      <span className="h-6 w-6 rounded-full bg-white/80 group-hover/btn:bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
-                        <ArrowUpRightIcon size={14} />
+                      <span className="h-5 w-5 rounded-full bg-white/80 group-hover/btn:bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                        <ArrowUpRightIcon size={13} />
                       </span>
                     </a>
                   </div>

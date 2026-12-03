@@ -38,22 +38,22 @@ export default function DreamProjectSection() {
         {/* Main Centerpiece Showcase Card — Normal-Flow Responsive Layout (Zero Text Overlap) */}
         <Reveal delay={100}>
           <div className="mt-10 sm:mt-12 rounded-[20px] sm:rounded-[24px] bg-white border border-[#344B39]/14 shadow-[0_20px_55px_rgba(52,75,57,0.09)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            {/* Left 7 Columns: Clean Unobstructed Hillside Eco-Pods Villa Photograph */}
+            {/* Left 7 Columns: Clean Unobstructed Swargam Medu Hillside Villa Photograph */}
             <div className="lg:col-span-7 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[460px] w-full overflow-hidden bg-[#D9E1D3] group">
               <Image
-                src={RESORT_IMAGES.swargamViewpoint.src}
-                alt="Signature hillside eco-pod villas stepping down the green mountain ridge at Swargam Medu, Mangathotty"
+                src={RESORT_IMAGES.swargamVilla.src}
+                alt={RESORT_IMAGES.swargamVilla.alt}
                 fill
                 unoptimized
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
               {/* Single Compact Pill Badge at Top-Left */}
               <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4">
                 <span className="inline-flex items-center px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/95 backdrop-blur-xs text-[#344B39] text-[11px] sm:text-xs font-bold tracking-wide shadow-sm">
-                  Swargam Medu • Hillside Eco-Villas
+                  Swargam Medu • Hillside Villas & Pods
                 </span>
               </div>
             </div>
@@ -214,9 +214,10 @@ export default function DreamProjectSection() {
             <article className="luxury-card group h-full rounded-[20px] bg-white border border-[#344B39]/12 overflow-hidden shadow-[0_10px_28px_rgba(40,43,38,0.05)] flex flex-col">
               <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#D9E1D3]">
                 <Image
-                  src={RESORT_IMAGES.swargamHills.src}
-                  alt={RESORT_IMAGES.swargamHills.alt}
+                  src={RESORT_IMAGES.swargamViewpoint.src}
+                  alt={RESORT_IMAGES.swargamViewpoint.alt}
                   fill
+                  unoptimized
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />

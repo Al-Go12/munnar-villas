@@ -209,7 +209,7 @@ export const RESORT_IMAGES: Record<string, ImageAsset> = {
   },
   sightAnayirankal: {
     id: "sight-anayirankal",
-    src: "/images/sight-anayirankal.webp",
+    src: "/images/sight-anayirankal-dam.webp",
     alt: "Anayirankal Dam reservoir bordered by vibrant green tea plantations and hills",
     title: "Anayirankal Dam & Reservoir",
     category: "Sightseeing",
@@ -238,7 +238,7 @@ export const RESORT_IMAGES: Record<string, ImageAsset> = {
   },
   sightChokramudi: {
     id: "sight-chokramudi",
-    src: "/images/sight-chokramudi.webp",
+    src: "/images/sight-chokramudi-peak.webp",
     alt: "Rocky mountain summit of Chokramudi Peak rising above the Munnar clouds",
     title: "Chokramudi Peak",
     category: "Sightseeing",
@@ -248,7 +248,7 @@ export const RESORT_IMAGES: Record<string, ImageAsset> = {
   },
   sightMeesapulimala: {
     id: "sight-meesapulimala",
-    src: "/images/sight-meesapulimala.webp",
+    src: "/images/sight-meesapulimala-peak.webp",
     alt: "Sweeping high-altitude grassland ridges and mist at Meesapulimala in the Western Ghats",
     title: "Meesapulimala Peak",
     category: "Sightseeing",
@@ -285,15 +285,25 @@ export const RESORT_IMAGES: Record<string, ImageAsset> = {
     aspect: "wide",
     caption: "Peaceful twilight over the hills of Suryanelli and Munnar.",
   },
+  swargamVilla: {
+    id: "swargam-villa",
+    src: "/images/swargam-medu-villa.webp",
+    alt: "Illuminated hillside villas, eco-pod domes, and thatched mountain lounge at Swargam Medu amidst misty tea slopes under starry skies",
+    title: "Swargam Medu Hillside Farm Resort & Villas",
+    category: "Resort Views",
+    aspect: "featured",
+    caption:
+      "Our dream hillside villa sanctuary at Swargam Medu glowing beneath the misty Idukki mountains.",
+  },
   swargamViewpoint: {
     id: "swargam-viewpoint",
     src: "/images/swargam-medu-viewpoint.webp",
-    alt: "Panoramic 360-degree green hilltop meadows and misty Western Ghats ridges at Swargam Medu Viewpoint, Idukki",
+    alt: "Panoramic aerial view of Swargam Medu Viewpoint green hilltop grasslands, winding ridge trail, and forested Western Ghats mountains in Idukki",
     title: "Swargam Medu Viewpoint — The Hill of Heaven",
-    category: "Nature & Mountains",
-    aspect: "featured",
+    category: "Sightseeing",
+    aspect: "wide",
     caption:
-      "Breathtaking high-altitude meadows and cloud-kissed ridges right beside Swargam Medu Viewpoint.",
+      "Sweeping 360-degree emerald ridge and valley views right at Swargam Medu Viewpoint, Mangathotty.",
   },
   swargamSandalwood: {
     id: "swargam-sandalwood",
@@ -305,16 +315,6 @@ export const RESORT_IMAGES: Record<string, ImageAsset> = {
     caption:
       "Our new villas are set amidst 3 acres of newly planted sandalwood trees at Mangathotty, Ottathi.",
   },
-  swargamHills: {
-    id: "swargam-hills",
-    src: "/images/swargam-medu-hills.webp",
-    alt: "Golden mountain horizon and drifting clouds over the high ranges of Swargam Medu and Senapathy in Idukki",
-    title: "Mangathotty & Swargam Medu Highland Horizon",
-    category: "Nature & Mountains",
-    aspect: "wide",
-    caption:
-      "Sweeping 360-degree sunrise and sunset views from our Swargam Medu villa estate.",
-  },
 };
 
 export const GALLERY_ITEMS: ImageAsset[] = [
@@ -322,6 +322,8 @@ export const GALLERY_ITEMS: ImageAsset[] = [
   RESORT_IMAGES.resortExterior,
   RESORT_IMAGES.villaInterior,
   RESORT_IMAGES.villaGroupStay,
+  RESORT_IMAGES.swargamVilla,
+  RESORT_IMAGES.swargamViewpoint,
   RESORT_IMAGES.heroDesktop,
   RESORT_IMAGES.sightKolukkumalai,
   RESORT_IMAGES.activityJeep,
